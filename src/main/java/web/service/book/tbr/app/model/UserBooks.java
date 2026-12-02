@@ -14,7 +14,10 @@ import java.time.LocalDateTime;
                         columnNames = {"user_id", "book_id"}
                 )
         }
-)public class UserBooks {
+)
+@lombok.Getter
+@lombok.Setter
+public class UserBooks {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)

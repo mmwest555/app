@@ -30,6 +30,9 @@ public class Users {
     )
     private List<UserBooks> library = new ArrayList<>();
 
+    protected Users() {
+    }
+
     public Users(Long id, String email, String passwordHash, LocalDateTime createdAt, List<UserBooks> library) {
         this.id = id;
         this.email = email;

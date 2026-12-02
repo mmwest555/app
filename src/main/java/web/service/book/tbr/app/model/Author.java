@@ -9,6 +9,8 @@ import java.util.Set;
 @Entity
 @Table(name="author")
 @NoArgsConstructor
+@lombok.Getter
+@lombok.Setter
 public class Author {
 
     @Id

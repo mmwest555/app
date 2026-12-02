@@ -1,6 +1,7 @@
 package web.service.book.tbr.app.model;
 
 import jakarta.persistence.*;
+import lombok.NoArgsConstructor;
 
 import java.time.LocalDateTime;
 import java.util.ArrayList;
@@ -8,7 +9,8 @@ import java.util.List;
 
 @Entity
 @Table(name ="users")
-public class Users {
+@NoArgsConstructor
+public class User {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -30,10 +32,7 @@ public class Users {
     )
     private List<UserBooks> library = new ArrayList<>();
 
-    protected Users() {
-    }
-
-    public Users(Long id, String email, String passwordHash, LocalDateTime createdAt, List<UserBooks> library) {
+    public User(Long id, String email, String passwordHash, LocalDateTime createdAt, List<UserBooks> library) {
         this.id = id;
         this.email = email;
         this.passwordHash = passwordHash;

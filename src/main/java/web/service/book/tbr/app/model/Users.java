@@ -83,7 +83,6 @@ public class Users {
         return "Users{" +
                 "id=" + id +
                 ", email='" + email + '\'' +
-                ", passwordHash='" + passwordHash + '\'' +
                 ", createdAt=" + createdAt +
                 ", library=" + library +
                 '}';

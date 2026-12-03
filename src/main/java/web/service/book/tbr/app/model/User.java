@@ -1,5 +1,6 @@
 package web.service.book.tbr.app.model;
 
+import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
 import lombok.NoArgsConstructor;
 
@@ -16,7 +17,7 @@ public class User {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+    private Integer id;
 
     @Column(nullable = false, unique = true)
     private String email;
@@ -32,13 +33,6 @@ public class User {
             cascade = CascadeType.ALL,
             orphanRemoval = true
     )
+    @JsonManagedReference
     private List<UserBooks> library = new ArrayList<>();
-
-    public User(Long id, String email, String passwordHash, LocalDateTime createdAt, List<UserBooks> library) {
-        this.id = id;
-        this.email = email;
-        this.passwordHash = passwordHash;
-        this.createdAt = createdAt;
-        this.library = library;
-    }
 }

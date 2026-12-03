@@ -1,5 +1,6 @@
 package web.service.book.tbr.app.model;
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
 import jakarta.persistence.*;
 
 import java.time.LocalDate;
@@ -21,10 +22,11 @@ public class UserBooks {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+    private Integer id;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "user_id", nullable = false)
+    @JsonBackReference
     private User user;
 
     @ManyToOne(fetch = FetchType.LAZY)
@@ -44,7 +46,7 @@ public class UserBooks {
     private String notes;
 
     @Column(name = "date_added")
-    private LocalDateTime dateAdded;
+    private LocalDate dateAdded;
 
     @Column(name = "date_started")
     private LocalDate dateStarted;

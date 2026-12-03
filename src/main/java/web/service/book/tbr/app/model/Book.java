@@ -41,7 +41,7 @@ public class Book {
     private String publishedDate;
 
     @Column(name = "cover_id")
-    private Long coverId;
+    private Integer coverId;
 
     @ManyToMany
     @JoinTable(
@@ -53,18 +53,4 @@ public class Book {
 
     @OneToMany(mappedBy = "book")
     private List<UserBooks> libraryEntries = new ArrayList<>();
-
-    public Book(Integer id, String openLibraryKey, String title, String description, String isbn10, String isbn13, Integer pageCount, String publishedDate, Long coverId, Set<Author> authors, List<UserBooks> libraryEntries) {
-        this.id = id;
-        this.openLibraryKey = openLibraryKey;
-        this.title = title;
-        this.description = description;
-        this.isbn10 = isbn10;
-        this.isbn13 = isbn13;
-        this.pageCount = pageCount;
-        this.publishedDate = publishedDate;
-        this.coverId = coverId;
-        this.authors = authors;
-        this.libraryEntries = libraryEntries;
-    }
 }

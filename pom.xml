@@ -9,7 +9,7 @@
 		<relativePath/> <!-- lookup parent from repository -->
 	</parent>
 	<groupId>web.service.book.tbr</groupId>
-	<artifactId>app</artifactId>
+	<artifactId>booktbr</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
 	<name/>
 	<description/>

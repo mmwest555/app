@@ -10,6 +10,8 @@ import java.util.List;
 @Entity
 @Table(name ="users")
 @NoArgsConstructor
+@lombok.Getter
+@lombok.Setter
 public class User {
 
     @Id
@@ -38,55 +40,5 @@ public class User {
         this.passwordHash = passwordHash;
         this.createdAt = createdAt;
         this.library = library;
-    }
-
-    public Long getId() {
-        return id;
-    }
-
-    public void setId(Long id) {
-        this.id = id;
-    }
-
-    public String getEmail() {
-        return email;
-    }
-
-    public void setEmail(String email) {
-        this.email = email;
-    }
-
-    public String getPasswordHash() {
-        return passwordHash;
-    }
-
-    public void setPasswordHash(String passwordHash) {
-        this.passwordHash = passwordHash;
-    }
-
-    public LocalDateTime getCreatedAt() {
-        return createdAt;
-    }
-
-    public void setCreatedAt(LocalDateTime createdAt) {
-        this.createdAt = createdAt;
-    }
-
-    public List<UserBooks> getLibrary() {
-        return library;
-    }
-
-    public void setLibrary(List<UserBooks> library) {
-        this.library = library;
-    }
-
-    @Override
-    public String toString() {
-        return "Users{" +
-                "id=" + id +
-                ", email='" + email + '\'' +
-                ", createdAt=" + createdAt +
-                ", library=" + library +
-                '}';
     }
 }
